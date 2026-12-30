@@ -1,0 +1,16 @@
+import type { MetadataRoute } from "next";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [
+    {
+      url: "/",
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: "/privacy",
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+  ];
+}
