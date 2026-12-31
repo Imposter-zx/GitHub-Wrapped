@@ -1,9 +1,10 @@
 "use client";
 
-import { Award, BookOpen, RotateCcw, Sparkles } from "lucide-react";
+import { Award, BookOpen, RotateCcw } from "lucide-react";
 import type { AnnualReplayReport } from "@/lib/analytics/types";
 import { Button } from "@/components/ui/Button";
 import { StatusIndicator } from "@/components/ui/StatusIndicator";
+import { SignalMark } from "@/components/visual/SignalMark";
 
 interface Story6SummaryProps {
   report: AnnualReplayReport;
@@ -30,72 +31,99 @@ export function Story6Summary({
 
   return (
     <div className="space-y-6">
-      {/* Reusable Summary Card */}
-      <div className="rounded-[var(--radius-xl)] border border-violet-400/30 bg-gradient-to-br from-[#19142b] via-[#10121f] to-[#0c141d] p-6 shadow-[0_0_50px_rgba(139,92,246,0.18)] sm:p-8 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet-300">
-              GitHub Replay • {selectedYear}
-            </p>
-            <h2 className="mt-1 break-all text-3xl font-extrabold tracking-tight text-white">
-              @{username}
-            </h2>
+      <div className="space-y-1">
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C7F36B]">
+          Story 06 // The Final Replay
+        </p>
+        <p className="text-sm text-[var(--text-secondary)]">
+          This was your year.
+        </p>
+      </div>
+
+      {/* Cinematic Summary Poster */}
+      <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[radial-gradient(ellipse_at_top_right,rgba(199,243,107,0.12),transparent_50%),radial-gradient(ellipse_at_bottom_left,rgba(155,131,255,0.14),transparent_55%),#0B1017] p-6 sm:p-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+          <div className="flex items-center gap-3 min-w-0">
+            <SignalMark className="h-9 w-9 shrink-0" />
+            <div className="min-w-0">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C7F36B]">
+                GitHub Replay • {selectedYear}
+              </p>
+              <h2 className="mt-0.5 break-all text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                @{username}
+              </h2>
+            </div>
           </div>
-          <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium capitalize text-zinc-200">
-            Data quality: {overallDataQuality}
+
+          <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1 font-mono text-xs capitalize text-[var(--text-secondary)]">
+            Quality: {overallDataQuality}
           </span>
         </div>
 
-        <div className="rounded-[var(--radius-md)] border border-white/10 bg-black/25 p-4 space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-purple-300">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Developer Archetype</span>
-          </div>
-          <p className="text-lg font-bold text-white">
+        {/* Archetype Spotlight */}
+        <div className="border-l-2 border-[#9B83FF] pl-4 space-y-1.5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9B83FF]">
+            Developer Archetype
+          </p>
+          <p className="text-xl font-bold text-[var(--text-primary)]">
             {developerArchetype.name}
           </p>
-          <p className="text-xs text-[var(--text-secondary)]">
+          <p className="text-sm text-[var(--text-secondary)]">
             {developerArchetype.description}
           </p>
-          <p className="text-[11px] text-[var(--text-muted)]">
+          <p className="font-mono text-[11px] text-[var(--text-muted)]">
             {developerArchetype.disclaimer}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-[var(--radius-md)] border border-white/10 bg-white/5 p-3">
-            <p className="text-[11px] text-[var(--text-muted)]">
+        {/* 4 Key Telemetry Columns */}
+        <div className="grid grid-cols-2 gap-4 border-y border-[var(--border-subtle)] py-5 sm:grid-cols-4">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] text-[var(--text-muted)]">
               Indexed Commits
             </p>
-            <p className="mt-1 text-xl font-bold text-white">
-              {report.metrics.totalCommits.value ?? "Unavailable"}
+            <p className="text-2xl font-extrabold tabular-nums text-[#C7F36B]">
+              {report.metrics.totalCommits.value !== null
+                ? report.metrics.totalCommits.value.toLocaleString("en-US")
+                : "Unavailable"}
             </p>
             <StatusIndicator status={report.metrics.totalCommits.status} />
           </div>
-          <div className="rounded-[var(--radius-md)] border border-white/10 bg-white/5 p-3">
-            <p className="text-[11px] text-[var(--text-muted)]">PRs Merged</p>
-            <p className="mt-1 text-xl font-bold text-white">
-              {report.metrics.pullRequestsMerged.value ?? "Unavailable"}
+
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] text-[var(--text-muted)]">
+              PRs Merged
+            </p>
+            <p className="text-2xl font-extrabold tabular-nums text-[#FF927D]">
+              {report.metrics.pullRequestsMerged.value !== null
+                ? report.metrics.pullRequestsMerged.value.toLocaleString("en-US")
+                : "Unavailable"}
             </p>
             <StatusIndicator
               status={report.metrics.pullRequestsMerged.status}
             />
           </div>
-          <div className="rounded-[var(--radius-md)] border border-white/10 bg-white/5 p-3">
-            <p className="text-[11px] text-[var(--text-muted)]">
+
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] text-[var(--text-muted)]">
               Top Language
             </p>
-            <p className="mt-1 truncate text-xl font-bold text-white">
+            <p className="truncate text-2xl font-extrabold text-[#9B83FF]">
               {report.metrics.dominantLanguage.value ?? "Unavailable"}
             </p>
             <StatusIndicator status={report.metrics.dominantLanguage.status} />
           </div>
-          <div className="rounded-[var(--radius-md)] border border-white/10 bg-white/5 p-3">
-            <p className="text-[11px] text-[var(--text-muted)]">
+
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] text-[var(--text-muted)]">
               Owned Stars Added
             </p>
-            <p className="mt-1 text-xl font-bold text-white">
-              {report.metrics.starsAddedOwnedRepos.value ?? "Unavailable"}
+            <p className="text-2xl font-extrabold tabular-nums text-[var(--text-primary)]">
+              {report.metrics.starsAddedOwnedRepos.value !== null
+                ? report.metrics.starsAddedOwnedRepos.value.toLocaleString(
+                    "en-US"
+                  )
+                : "Unavailable"}
             </p>
             <StatusIndicator
               status={report.metrics.starsAddedOwnedRepos.status}
@@ -103,8 +131,9 @@ export function Story6Summary({
           </div>
         </div>
 
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+        {/* Verified Achievements */}
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#C7F36B]">
             <Award className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Verified Achievements ({unlocked.length})</span>
           </div>
@@ -113,8 +142,12 @@ export function Story6Summary({
               {unlocked.map((ach) => (
                 <span
                   key={ach.id}
-                  className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-200"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C7F36B]/35 bg-[#C7F36B]/10 px-3 py-1 font-mono text-xs text-[#e2f9ae]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[#C7F36B]"
+                  />
                   {ach.title}
                 </span>
               ))}
@@ -127,7 +160,7 @@ export function Story6Summary({
         </div>
 
         {stories.story6Summary.incompleteOrUnavailableMetrics.length > 0 && (
-          <div className="rounded-[var(--radius-md)] border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-100">
+          <div className="border-l-2 border-[#FBBE24] bg-[#FBBE24]/10 p-3 text-xs text-[#fde68a]">
             <span className="font-semibold">Partial or unavailable: </span>
             {stories.story6Summary.incompleteOrUnavailableMetrics.join(" • ")}
           </div>

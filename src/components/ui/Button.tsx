@@ -13,9 +13,9 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500 text-white shadow-[0_0_24px_rgba(139,92,246,0.32)] hover:brightness-110 active:scale-[0.99] disabled:opacity-50 disabled:pointer-events-none",
+    "bg-[#C7F36B] text-[#080B10] font-semibold hover:bg-[#d5f789] active:scale-[0.985] shadow-[0_0_24px_rgba(199,243,107,0.18)] disabled:opacity-45 disabled:pointer-events-none",
   secondary:
-    "bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--bg-interactive)] disabled:opacity-50 disabled:pointer-events-none",
+    "bg-[var(--bg-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:bg-[var(--bg-interactive)] hover:border-white/25 disabled:opacity-45 disabled:pointer-events-none",
   ghost:
     "bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5 disabled:opacity-40 disabled:pointer-events-none",
 };
@@ -23,7 +23,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   sm: "min-h-10 px-3.5 text-sm rounded-[var(--radius-sm)]",
   md: "min-h-11 px-5 text-sm font-medium rounded-[var(--radius-md)]",
-  lg: "min-h-12 px-6 text-base font-semibold rounded-[var(--radius-md)]",
+  lg: "min-h-12 px-6 text-sm sm:text-base font-semibold rounded-[var(--radius-md)]",
 };
 
 export function Button({
@@ -37,7 +37,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7F36B] cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {children}

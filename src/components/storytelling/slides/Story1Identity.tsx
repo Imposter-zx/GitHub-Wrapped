@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, FolderGit2, Users } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { AnnualReplayReport } from "@/lib/analytics/types";
 import { safeHttpsUrl } from "@/lib/api/replay-client";
 import { MetricValue } from "@/components/metrics/MetricValue";
 
 export function Story1Identity({ report }: { report: AnnualReplayReport }) {
-  const { overview, stories } = report;
+  const { overview, stories, developerArchetype } = report;
   const s1 = stories.story1Identity;
   const [avatarFailed, setAvatarFailed] = useState(false);
 
@@ -15,47 +15,86 @@ export function Story1Identity({ report }: { report: AnnualReplayReport }) {
   const safeProfileUrl = safeHttpsUrl(s1.profileUrl);
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-        {safeAvatarUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={safeAvatarUrl}
-            alt={`${s1.username} GitHub avatar`}
-            width={96}
-            height={96}
-            onError={() => setAvatarFailed(true)}
-            className="h-20 w-20 shrink-0 rounded-full border-2 border-violet-400/50 object-cover shadow-[0_0_32px_rgba(139,92,246,0.3)] sm:h-24 sm:w-24"
-          />
-        ) : (
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-2xl font-bold text-violet-300 sm:h-24 sm:w-24">
-            {s1.username.slice(0, 2).toUpperCase()}
-          </div>
-        )}
+    <div className="space-y-9">
+      <div className="space-y-2">
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#9B83FF]">
+          Story 01 // Identity
+        </p>
+        <p className="text-sm text-[var(--text-secondary)]">
+          Who were you in code this year?
+        </p>
+      </div>
 
-        <div className="min-w-0 space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-200">
-            <span>{s1.selectedYear} Replay</span>
+      {/* Editorial Identity Poster */}
+      <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[auto_1fr]">
+        {/* Artistic Orbital Avatar Frame */}
+        <div className="relative flex h-28 w-28 shrink-0 items-center justify-center sm:h-32 sm:w-32">
+          <svg
+            viewBox="0 0 128 128"
+            fill="none"
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full"
+          >
+            <circle
+              cx="64"
+              cy="64"
+              r="61"
+              stroke="#9B83FF"
+              strokeOpacity="0.4"
+              strokeDasharray="6 5"
+            />
+            <circle cx="108" cy="22" r="3.5" fill="#C7F36B" />
+          </svg>
+
+          {safeAvatarUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={safeAvatarUrl}
+              alt={`${s1.username} GitHub avatar`}
+              width={96}
+              height={96}
+              onError={() => setAvatarFailed(true)}
+              className="relative h-24 w-24 rounded-full border border-white/15 object-cover"
+            />
+          ) : (
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-2xl font-bold text-[#9B83FF]">
+              {s1.username.slice(0, 2).toUpperCase()}
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 space-y-3">
+          <div className="inline-flex items-center gap-2 border-l-2 border-[#9B83FF] pl-3 font-mono text-xs text-[var(--text-secondary)]">
+            <span className="text-[#F1F4EB] font-semibold">
+              {s1.selectedYear} Replay
+            </span>
             <span>•</span>
             <span>
-              {s1.periodScope === "year_to_date" ? "Year-to-date UTC" : "Full year UTC"}
+              {s1.periodScope === "year_to_date"
+                ? "Year-to-date UTC"
+                : "Full year UTC"}
             </span>
           </div>
 
-          <h2 className="break-words text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="break-words text-4xl font-extrabold tracking-[-0.03em] text-[var(--text-primary)] sm:text-6xl">
             {s1.displayName ?? `@${s1.username}`}
           </h2>
 
-          <div className="flex flex-wrap items-center gap-3 text-sm text-[var(--text-secondary)]">
-            <span className="break-all font-mono text-violet-300">
+          <div className="flex flex-wrap items-center gap-4 text-sm">
+            <span className="break-all font-mono text-[#9B83FF]">
               @{s1.username}
             </span>
+            {developerArchetype.id !== "unavailable" && (
+              <span className="font-mono text-xs text-[#C7F36B]">
+                [{developerArchetype.name}]
+              </span>
+            )}
             {safeProfileUrl && (
               <a
                 href={safeProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-white"
+                className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)] hover:text-white"
               >
                 <span>View on GitHub</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -66,14 +105,15 @@ export function Story1Identity({ report }: { report: AnnualReplayReport }) {
       </div>
 
       {s1.accountCreatedAfterSelectedYear && (
-        <div className="rounded-[var(--radius-md)] border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
+        <div className="border-l-2 border-[#FBBE24] bg-[#FBBE24]/10 p-4 text-sm text-[#fde68a]">
           This account was created after {s1.selectedYear}, so no historical
           activity exists for that year.
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5">
+      {/* Asymmetric Telemetry Strip */}
+      <div className="grid grid-cols-1 gap-6 border-t border-[var(--border-subtle)] pt-7 sm:grid-cols-3">
+        <div className="border-l border-[var(--border-subtle)] pl-4">
           <MetricValue
             label="Account Age (at period end)"
             value={
@@ -81,7 +121,9 @@ export function Story1Identity({ report }: { report: AnnualReplayReport }) {
                 ? `${s1.accountAgeYearsAtPeriodEnd} yrs`
                 : null
             }
-            status={s1.accountAgeYearsAtPeriodEnd !== null ? "verified" : "unavailable"}
+            status={
+              s1.accountAgeYearsAtPeriodEnd !== null ? "verified" : "unavailable"
+            }
             subtext={
               s1.accountCreatedAt
                 ? `Joined ${s1.accountCreatedAt.slice(0, 10)}`
@@ -92,43 +134,39 @@ export function Story1Identity({ report }: { report: AnnualReplayReport }) {
           />
         </div>
 
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5">
-          <div className="flex items-start justify-between">
-            <MetricValue
-              label="Public Repos (Current Snapshot)"
-              value={overview.publicReposSnapshot.value}
-              status={overview.publicReposSnapshot.status}
-              subtext="Current profile snapshot"
-              size="md"
-            />
-            <FolderGit2 className="h-4 w-4 text-violet-400" aria-hidden="true" />
-          </div>
+        <div className="border-l border-[var(--border-subtle)] pl-4">
+          <MetricValue
+            label="Public Repos (Current Snapshot)"
+            value={overview.publicReposSnapshot.value}
+            status={overview.publicReposSnapshot.status}
+            subtext="Current profile snapshot"
+            size="md"
+            accentColor="#9B83FF"
+          />
         </div>
 
-        <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5">
-          <div className="flex items-start justify-between">
-            <MetricValue
-              label="Followers (Current Snapshot)"
-              value={overview.followersSnapshot.value}
-              status={overview.followersSnapshot.status}
-              subtext="Current snapshot, not yearly growth"
-              size="md"
-            />
-            <Users className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-          </div>
+        <div className="border-l border-[var(--border-subtle)] pl-4">
+          <MetricValue
+            label="Followers (Current Snapshot)"
+            value={overview.followersSnapshot.value}
+            status={overview.followersSnapshot.status}
+            subtext="Current snapshot, not yearly growth"
+            size="md"
+            accentColor="#C7F36B"
+          />
         </div>
       </div>
 
       {overview.publicOrgs.value.length > 0 && (
-        <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+        <div className="space-y-2 border-t border-[var(--border-subtle)] pt-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
             Public Organizations ({overview.publicOrgs.value.length})
           </p>
           <div className="flex flex-wrap gap-2">
             {overview.publicOrgs.value.slice(0, 8).map((org) => (
               <span
                 key={org.login}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-xs text-[var(--text-secondary)]"
+                className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)]"
               >
                 {org.login}
               </span>

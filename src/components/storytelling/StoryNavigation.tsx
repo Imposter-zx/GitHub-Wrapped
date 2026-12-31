@@ -33,7 +33,7 @@ export function StoryNavigation({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-5">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         <Button
           variant="secondary"
           size="md"
@@ -88,7 +88,7 @@ export function StoryNavigation({
             </>
           )}
         </Button>
-        <span className="font-mono text-xs text-[var(--text-muted)]">
+        <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
           {currentIndex + 1} / {total}
         </span>
       </div>

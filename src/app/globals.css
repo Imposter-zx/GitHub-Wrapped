@@ -1,35 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  /* Core dark-first surfaces */
-  --bg-canvas: #07070c;
-  --bg-surface: #0e0f17;
-  --bg-elevated: #151724;
-  --bg-interactive: #1c1f30;
+  /* Digital Observatory — dark-first surfaces */
+  --bg-canvas: #080b10;
+  --bg-surface: #0d131b;
+  --bg-elevated: #141c26;
+  --bg-interactive: #1b2533;
 
   /* Text hierarchy */
-  --text-primary: #f5f6fa;
-  --text-secondary: #b4b9ce;
-  --text-muted: #7c839e;
+  --text-primary: #f1f4eb;
+  --text-secondary: #b4becc;
+  --text-muted: #8490a3;
 
-  /* Brand & story accents */
-  --accent-violet: #8b5cf6;
-  --accent-purple: #a855f7;
-  --accent-indigo: #6366f1;
-  --accent-cyan: #22d3ee;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
+  /* Purposeful accent palette */
+  --accent-lime: #c7f36b;
+  --accent-violet: #9b83ff;
+  --accent-coral: #ff927d;
+  --accent-cyan: #67e8f9;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
 
-  /* Borders & radii */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Legacy alias support */
+  --accent-purple: #9b83ff;
+  --accent-indigo: #7c6aef;
+  --accent-emerald: #c7f36b;
+
+  /* Hairlines & radii */
+  --border-subtle: rgba(241, 244, 235, 0.08);
+  --border-strong: rgba(241, 244, 235, 0.16);
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.25rem;
   --radius-xl: 1.75rem;
 
-  /* Animation durations */
+  /* Motion durations */
   --duration-fast: 150ms;
   --duration-normal: 280ms;
   --duration-story: 420ms;
@@ -52,6 +56,48 @@ body {
   color: var(--text-primary);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  font-feature-settings: "ss01" on, "cv02" on;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle observatory coordinate grid */
+.observatory-grid {
+  background-image:
+    linear-gradient(to right, rgba(241, 244, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 244, 235, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-signal-pulse {
+  animation: signal-pulse 3.4s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 36s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

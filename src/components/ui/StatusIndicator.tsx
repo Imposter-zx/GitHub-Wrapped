@@ -11,33 +11,33 @@ const STATUS_META: Record<
 > = {
   verified: {
     label: "Verified",
-    dotClass: "bg-emerald-400",
-    textClass: "text-emerald-300/90",
+    dotClass: "bg-[#C7F36B]",
+    textClass: "text-[#C7F36B]",
   },
   zero: {
     label: "Verified zero",
-    dotClass: "bg-zinc-400",
-    textClass: "text-zinc-300",
+    dotClass: "bg-[#929CAA]",
+    textClass: "text-[#B4BECC]",
   },
   incomplete: {
     label: "Partial data",
-    dotClass: "bg-amber-400",
-    textClass: "text-amber-300",
+    dotClass: "bg-[#FBBE24]",
+    textClass: "text-[#FBBE24]",
   },
   unavailable: {
     label: "Unavailable",
-    dotClass: "bg-zinc-500",
-    textClass: "text-zinc-400",
+    dotClass: "bg-[#7C8798]",
+    textClass: "text-[#929CAA]",
   },
   rate_limited: {
     label: "Rate limited",
-    dotClass: "bg-rose-400",
-    textClass: "text-rose-300",
+    dotClass: "bg-[#FF927D]",
+    textClass: "text-[#FF927D]",
   },
   pending: {
     label: "Pending",
-    dotClass: "bg-cyan-400",
-    textClass: "text-cyan-300",
+    dotClass: "bg-[#67E8F9]",
+    textClass: "text-[#67E8F9]",
   },
 };
 
@@ -45,7 +45,7 @@ export function StatusIndicator({ status, customLabel }: StatusIndicatorProps) {
   const meta = STATUS_META[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-medium ${meta.textClass}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-wide ${meta.textClass}`}
     >
       <span
         aria-hidden="true"

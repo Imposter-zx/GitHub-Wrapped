@@ -11,12 +11,13 @@ interface MetricValueProps {
   subtext?: string | null;
   animate?: boolean;
   size?: "md" | "lg" | "xl";
+  accentColor?: string;
 }
 
 const VALUE_SIZE_CLASSES = {
-  md: "text-2xl sm:text-3xl font-bold tracking-tight",
-  lg: "text-4xl sm:text-5xl font-bold tracking-tight",
-  xl: "text-5xl sm:text-7xl font-extrabold tracking-tight",
+  md: "text-2xl sm:text-3xl font-bold tracking-tight tabular-nums",
+  lg: "text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums",
+  xl: "text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-[-0.04em] tabular-nums",
 };
 
 export function MetricValue({
@@ -26,6 +27,7 @@ export function MetricValue({
   subtext,
   animate = true,
   size = "lg",
+  accentColor,
 }: MetricValueProps) {
   const isUnavailable =
     status === "unavailable" ||
@@ -52,15 +54,18 @@ export function MetricValue({
   return (
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
+        <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--text-muted)]">
           {label}
         </p>
         {status !== "verified" && <StatusIndicator status={status} />}
       </div>
 
-      <div className={VALUE_SIZE_CLASSES[size]}>
+      <div
+        className={VALUE_SIZE_CLASSES[size]}
+        style={!isUnavailable && accentColor ? { color: accentColor } : undefined}
+      >
         {isUnavailable ? (
-          <span className="text-zinc-400 text-2xl sm:text-3xl font-semibold">
+          <span className="text-2xl sm:text-3xl font-semibold text-[#929CAA]">
             {fallbackText}
           </span>
         ) : typeof value === "number" && animate ? (

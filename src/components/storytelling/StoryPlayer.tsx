@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { AnnualReplayReport } from "@/lib/analytics/types";
 import { DataMethodologyDrawer } from "@/components/methodology/DataMethodologyDrawer";
 import { Button } from "@/components/ui/Button";
+import { SignalMark } from "@/components/visual/SignalMark";
 import { StoryNavigation } from "./StoryNavigation";
 import { StoryProgress } from "./StoryProgress";
 import { Story1Identity } from "./slides/Story1Identity";
@@ -22,6 +23,15 @@ const STORY_LABELS = [
   "Languages & Repositories",
   "Rhythm & Star Impact",
   "Summary & Methodology",
+] as const;
+
+const STORY_BACKDROPS = [
+  "bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(155,131,255,0.16),transparent)]",
+  "bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(199,243,107,0.14),transparent)]",
+  "bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(255,146,125,0.15),transparent)]",
+  "bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(155,131,255,0.16),transparent)]",
+  "bg-[radial-gradient(ellipse_75%_55%_at_50%_0%,rgba(199,243,107,0.13),transparent)]",
+  "bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,rgba(199,243,107,0.14),rgba(155,131,255,0.08),transparent)]",
 ] as const;
 
 interface StoryPlayerProps {
@@ -75,7 +85,6 @@ export function StoryPlayer({ report, onExit }: StoryPlayerProps) {
   const isLastSlide = currentIndex >= STORY_LABELS.length - 1;
   const isAutoplayActive = autoplay && !methodologyOpen && !isLastSlide;
 
-  // Optional silent autoplay
   useEffect(() => {
     if (!isAutoplayActive) return;
     const timer = setTimeout(() => {
@@ -137,18 +146,22 @@ export function StoryPlayer({ report, onExit }: StoryPlayerProps) {
 
   return (
     <div
-      className="min-h-screen bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.16),_transparent_55%)] px-4 py-6 sm:px-8 sm:py-8"
+      className={`min-h-screen observatory-grid ${STORY_BACKDROPS[currentIndex]} px-4 py-6 transition-colors duration-500 sm:px-8 sm:py-8`}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
-        {/* Top bar */}
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
+        {/* Observatory Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="font-semibold tracking-tight text-white">
+            <SignalMark className="h-7 w-7" />
+            <span className="font-semibold tracking-tight text-[var(--text-primary)]">
               GitHub Replay
             </span>
-            <span className="font-mono text-xs text-violet-300">
+            <span className="font-mono text-xs text-[var(--text-muted)]">
+              /
+            </span>
+            <span className="font-mono text-xs text-[#C7F36B]">
               @{report.username} • {report.selectedYear}
             </span>
           </div>
@@ -188,15 +201,23 @@ export function StoryPlayer({ report, onExit }: StoryPlayerProps) {
           aria-label={`Story ${currentIndex + 1} of ${STORY_LABELS.length}: ${
             STORY_LABELS[currentIndex]
           }`}
-          className="rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-6 shadow-2xl sm:p-10"
+          className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-6 shadow-2xl sm:p-10"
         >
+          {/* Editorial chapter watermark */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden sm:block absolute right-8 top-6 font-mono text-xs tracking-[0.25em] text-white/25"
+          >
+            CHAPTER 0{currentIndex + 1}
+          </div>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
               initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: prefersReduced ? 0 : 0.25 }}
+              transition={{ duration: prefersReduced ? 0 : 0.24 }}
             >
               {renderSlide()}
             </motion.div>

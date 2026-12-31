@@ -15,24 +15,32 @@ export function Story2Commits({ report }: { report: AnnualReplayReport }) {
     commitActivity.totalCommits.status === "incomplete";
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
       <div className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet-300">
-          Commit & Code Activity
+        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#C7F36B]">
+          Story 02 // The Commit Trail
         </p>
+        <p className="text-sm text-[var(--text-secondary)]">
+          Your year, one commit at a time.
+        </p>
+      </div>
+
+      {/* Hero Counter */}
+      <div className="border-b border-[var(--border-subtle)] pb-6">
         <MetricValue
           label={commitActivity.label}
           value={commitActivity.totalCommits.value}
           status={commitActivity.totalCommits.status}
           subtext={commitActivity.scopeNote}
           size="xl"
+          accentColor="#C7F36B"
         />
       </div>
 
       {isAvailable ? (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            <div className="border-l border-[var(--border-subtle)] pl-4">
               <MetricValue
                 label="Active UTC Days"
                 value={commitActivity.activeDaysCount.value}
@@ -41,7 +49,7 @@ export function Story2Commits({ report }: { report: AnnualReplayReport }) {
               />
             </div>
 
-            <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+            <div className="border-l border-[var(--border-subtle)] pl-4">
               <MetricValue
                 label="Most Active Month"
                 value={
@@ -55,7 +63,7 @@ export function Story2Commits({ report }: { report: AnnualReplayReport }) {
               />
             </div>
 
-            <div className="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
+            <div className="border-l border-[var(--border-subtle)] pl-4">
               <MetricValue
                 label={
                   commitActivity.streak.value?.isLowerBound
@@ -70,13 +78,14 @@ export function Story2Commits({ report }: { report: AnnualReplayReport }) {
                 status={commitActivity.streak.status}
                 animate={false}
                 size="md"
+                accentColor="#67E8F9"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-4 space-y-2">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
                 Monthly Indexed Commits (UTC)
               </h3>
               <MonthlyCommitsChart
@@ -87,8 +96,8 @@ export function Story2Commits({ report }: { report: AnnualReplayReport }) {
               />
             </div>
 
-            <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="rounded-[var(--radius-lg)] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 p-4 space-y-2">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)]">
                 Weekday Rhythm (UTC)
               </h3>
               <WeekdayCommitsChart
@@ -101,7 +110,7 @@ export function Story2Commits({ report }: { report: AnnualReplayReport }) {
           </div>
         </>
       ) : (
-        <div className="rounded-[var(--radius-lg)] border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-rose-100">
+        <div className="border-l-2 border-[#FF927D] bg-[#FF927D]/10 p-5 text-sm text-[#ffd2c9]">
           {commitActivity.totalCommits.limitation ??
             "Commit search data could not be collected for this period."}
         </div>

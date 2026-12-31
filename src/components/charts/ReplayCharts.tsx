@@ -13,13 +13,21 @@ import {
 } from "recharts";
 
 const LANG_COLORS = [
-  "#8b5cf6",
-  "#22d3ee",
-  "#10b981",
-  "#f59e0b",
-  "#ec4899",
-  "#6366f1",
+  "#9B83FF",
+  "#C7F36B",
+  "#FF927D",
+  "#67E8F9",
+  "#FBBE24",
+  "#A78BFA",
 ];
+
+const TOOLTIP_STYLE = {
+  backgroundColor: "#0D131B",
+  border: "1px solid rgba(241,244,235,0.16)",
+  borderRadius: "10px",
+  color: "#F1F4EB",
+  fontSize: "12px",
+};
 
 export function MonthlyCommitsChart({
   data,
@@ -38,36 +46,33 @@ export function MonthlyCommitsChart({
       aria-label="Bar chart of publicly indexed authored commits by month"
     >
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={shortData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+        <BarChart
+          data={shortData}
+          margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+        >
           <XAxis
             dataKey="month"
-            stroke="#7c839e"
+            stroke="#8490A3"
             fontSize={11}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
-            stroke="#7c839e"
+            stroke="#8490A3"
             fontSize={11}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
           />
           <Tooltip
-            cursor={{ fill: "rgba(139, 92, 246, 0.12)" }}
-            contentStyle={{
-              backgroundColor: "#151724",
-              border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: "10px",
-              color: "#f5f6fa",
-              fontSize: "12px",
-            }}
+            cursor={{ fill: "rgba(199, 243, 107, 0.08)" }}
+            contentStyle={TOOLTIP_STYLE}
           />
           <Bar
             dataKey="commits"
             name="Indexed commits"
-            fill="#8b5cf6"
-            radius={[6, 6, 0, 0]}
+            fill="#C7F36B"
+            radius={[4, 4, 0, 0]}
             isAnimationActive={false}
           />
         </BarChart>
@@ -93,36 +98,33 @@ export function WeekdayCommitsChart({
       aria-label="Bar chart of publicly indexed authored commits by UTC weekday"
     >
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={shortData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+        <BarChart
+          data={shortData}
+          margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+        >
           <XAxis
             dataKey="weekday"
-            stroke="#7c839e"
+            stroke="#8490A3"
             fontSize={11}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
-            stroke="#7c839e"
+            stroke="#8490A3"
             fontSize={11}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
           />
           <Tooltip
-            cursor={{ fill: "rgba(34, 211, 238, 0.12)" }}
-            contentStyle={{
-              backgroundColor: "#151724",
-              border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: "10px",
-              color: "#f5f6fa",
-              fontSize: "12px",
-            }}
+            cursor={{ fill: "rgba(103, 232, 249, 0.08)" }}
+            contentStyle={TOOLTIP_STYLE}
           />
           <Bar
             dataKey="commits"
             name="Indexed commits"
-            fill="#22d3ee"
-            radius={[5, 5, 0, 0]}
+            fill="#67E8F9"
+            radius={[4, 4, 0, 0]}
             isAnimationActive={false}
           />
         </BarChart>
@@ -141,9 +143,9 @@ export function PullRequestChart({
   issuesCreated: number;
 }) {
   const data = [
-    { name: "PRs Opened", count: prsCreated, fill: "#8b5cf6" },
-    { name: "PRs Merged", count: prsMerged, fill: "#10b981" },
-    { name: "Issues Opened", count: issuesCreated, fill: "#22d3ee" },
+    { name: "PRs Opened", count: prsCreated, fill: "#FF927D" },
+    { name: "PRs Merged", count: prsMerged, fill: "#C7F36B" },
+    { name: "Issues Opened", count: issuesCreated, fill: "#9B83FF" },
   ];
 
   return (
@@ -153,32 +155,29 @@ export function PullRequestChart({
       aria-label="Comparison chart of public pull requests opened, pull requests merged, and issues opened"
     >
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+        <BarChart
+          data={data}
+          margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+        >
           <XAxis
             dataKey="name"
-            stroke="#7c839e"
+            stroke="#8490A3"
             fontSize={11}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
-            stroke="#7c839e"
+            stroke="#8490A3"
             fontSize={11}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
           />
           <Tooltip
-            cursor={{ fill: "rgba(255,255,255,0.06)" }}
-            contentStyle={{
-              backgroundColor: "#151724",
-              border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: "10px",
-              color: "#f5f6fa",
-              fontSize: "12px",
-            }}
+            cursor={{ fill: "rgba(255,255,255,0.05)" }}
+            contentStyle={TOOLTIP_STYLE}
           />
-          <Bar dataKey="count" radius={[6, 6, 0, 0]} isAnimationActive={false}>
+          <Bar dataKey="count" radius={[4, 4, 0, 0]} isAnimationActive={false}>
             {data.map((entry) => (
               <Cell key={entry.name} fill={entry.fill} />
             ))}
@@ -208,8 +207,8 @@ export function LanguageDonutChart({
             data={top}
             dataKey="bytes"
             nameKey="language"
-            innerRadius={52}
-            outerRadius={80}
+            innerRadius={54}
+            outerRadius={82}
             paddingAngle={3}
             isAnimationActive={false}
           >
@@ -225,13 +224,7 @@ export function LanguageDonutChart({
               `${Number(val ?? 0).toLocaleString("en-US")} bytes`,
               String(name),
             ]}
-            contentStyle={{
-              backgroundColor: "#151724",
-              border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: "10px",
-              color: "#f5f6fa",
-              fontSize: "12px",
-            }}
+            contentStyle={TOOLTIP_STYLE}
           />
         </PieChart>
       </ResponsiveContainer>
@@ -247,12 +240,8 @@ export function DailyActivityHeatmap({
   year: number;
 }) {
   const countMap = new Map(dailyActivity.map((d) => [d.date, d.commits]));
-  const maxCommits = Math.max(
-    1,
-    ...dailyActivity.map((d) => d.commits)
-  );
+  const maxCommits = Math.max(1, ...dailyActivity.map((d) => d.commits));
 
-  // Build 12 monthly strips of observed UTC commit days
   const months = Array.from({ length: 12 }, (_, m) => {
     const daysInMonth = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
     const cells = Array.from({ length: daysInMonth }, (_, d) => {
@@ -266,24 +255,24 @@ export function DailyActivityHeatmap({
   });
 
   const getCellColor = (count: number) => {
-    if (count === 0) return "bg-white/6";
+    if (count === 0) return "bg-white/[0.06]";
     const ratio = count / maxCommits;
-    if (ratio >= 0.75) return "bg-violet-400";
-    if (ratio >= 0.45) return "bg-violet-500/80";
-    if (ratio >= 0.2) return "bg-violet-600/70";
-    return "bg-violet-800/70";
+    if (ratio >= 0.75) return "bg-[#C7F36B]";
+    if (ratio >= 0.45) return "bg-[#C7F36B]/75";
+    if (ratio >= 0.2) return "bg-[#C7F36B]/50";
+    return "bg-[#C7F36B]/30";
   };
 
   return (
     <div
-      className="space-y-2"
+      className="space-y-2.5"
       role="img"
       aria-label={`Observed public commit activity grid for ${year}`}
     >
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:grid-cols-12">
+      <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6 lg:grid-cols-12">
         {months.map((m) => (
           <div key={m.month} className="space-y-1">
-            <p className="font-mono text-[10px] text-[var(--text-muted)]">
+            <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
               {new Date(Date.UTC(year, m.month - 1, 1)).toLocaleString("en-US", {
                 month: "short",
                 timeZone: "UTC",
@@ -301,7 +290,7 @@ export function DailyActivityHeatmap({
           </div>
         ))}
       </div>
-      <p className="text-[11px] text-[var(--text-muted)]">
+      <p className="font-mono text-[11px] text-[var(--text-muted)]">
         Observed Public Commit Activity (default branches via GitHub Search; not
         GitHub&apos;s official Contribution Calendar).
       </p>
