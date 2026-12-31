@@ -13,6 +13,6 @@
 | **I. SEO & Metadata** | **PASS** | Title, description, Open Graph, Twitter metadata, `robots.ts`, and `sitemap.ts` configured without inventing a production domain. |
 | **J. Privacy & Transparency** | **WARNING** | `/privacy` page accurately documents public-only collection, caching TTLs, and no tracking; formal legal review has not been performed. |
 | **K. Performance** | **PASS** | `StoryPlayer` + `recharts` dynamically imported via `next/dynamic`; `next build` succeeds cleanly. |
-| **L. Automated Test Results** | **PASS** | `typecheck`, `lint`, `test:unit`, `test:e2e`, `build`, and `npm audit` all pass with exit code `0`. |
+| **L. Automated Test Results** | **PASS** | `typecheck`, `lint`, `test:unit`, `test:e2e`, `build`, and `npm audit` all pass with exit code `0`. Note: `eslint-config-next@16.5.3` bundles `eslint-plugin-import`, `eslint-plugin-jsx-a11y`, and `eslint-plugin-react` with peer ranges up to `eslint@^9`, which emits `ERESOLVE` peer warnings during `npm install` against `eslint@10.17.0` (`eslint-config-next` itself declares `>=9.0.0` and `eslint@9.39.5` is EOL/deprecated). |
 | **M. Production-Browser QA** | **PASS (Mocked) / NOT TESTED (Live)** | Verified against `next start` + Playwright with deterministic fixtures; live-API browser QA is blocked in this environment by absence of `GITHUB_TOKEN`. |
 | **N. Outstanding Blockers** | **WARNING** | Configure an operator public-only `GITHUB_TOKEN` (and shared Redis/KV cache for multi-instance production) before public launch. |

@@ -3,7 +3,7 @@
 ## 1. Supported Deployment Platform
 
 - **Primary Target:** Vercel (Next.js App Router, Node.js serverless runtime, `vercel.json` configured with `maxDuration: 60` for `src/app/api/replay/route.ts`).
-- **Alternative:** Any single-instance Node.js `24.x` (supports `>=20.9.0`) host running `npm run build && npm run start`.
+- **Alternative:** Any single-instance Node.js `24.x` (`^24.0.0`) host running `npm run build && npm run start`.
 
 ## 2. Environment Variables
 
